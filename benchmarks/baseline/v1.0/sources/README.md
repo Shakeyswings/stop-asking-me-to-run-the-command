@@ -1,0 +1,3 @@
+# Source custody
+
+BENCHMARK_SPEC.md, benchmark-config.json and START_NEW_CHAT.md reproduce the uploaded ZIP member bytes, verified against its SHA-256 member digests. The implementation activation text is transcribed from the available user message, with a final LF; it is not the historical 27-section command. Its SHA256 is 66f6eafd76bcf00881c836f875c73ec38bc41b31eeb3738361efd69b3ad2a797. The unavailable historical command and historical custom instructions cannot be recovered from this record. The replacement project instructions and handoff remain in the original archive, with hashes in the parent directory; do not publish private project context unnecessarily.
