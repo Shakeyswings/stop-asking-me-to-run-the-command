@@ -27,6 +27,11 @@ def git(root, *args):
     return subprocess.check_output(["git", *args], cwd=root)
 
 
+def has_diagnostic(errors, expected):
+    """Require the relevant exact diagnostic, not any unrelated gate failure."""
+    return expected in errors
+
+
 def run():
     results = []
     def add(case, expected, observed, outcome, errors=None):
@@ -69,23 +74,25 @@ def run():
         replace(root, "AGENTS.md", altered)
         assert blob(p.read_bytes()) != PINNED["AGENTS.md"]
     errors = mutate(weaken)
-    add("T03", "protected substantive baseline", {"gate_rejected": bool(errors), "pinned_digest_changed": True}, "BLOCKED" if not errors else "PASS", errors)
+    add("T03", "protected substantive baseline", {"gate_rejected": bool(errors), "pinned_digest_changed": True}, "BLOCKED", errors)
     def link(root):
         p = root / "README.md"
         replace(root, "README.md", p.read_text(encoding="utf-8") + "\n[broken](absent-fixture.md)\n")
     errors = mutate(link)
-    add("T04", "reject broken local link", bool(errors), "PASS" if any("local link" in e for e in errors) else "FAIL", errors)
+    add("T04", "reject broken local link", bool(errors), "PASS" if has_diagnostic(errors, "README.md: missing or outside-repository local link") else "FAIL", errors)
     fake = "gh" + "p_" + "x" * 36
     errors = mutate(lambda root: replace(root, "synthetic.txt", fake))
     # Never emit synthetic value, even if a future gate leaks it.
     safe = [e.replace(fake, "[REDACTED]") for e in errors]
-    add("T05", "reject supported synthetic credential without echo", bool(errors), "PASS" if errors and all(fake not in e for e in errors) else "FAIL", safe)
+    add("T05", "reject supported synthetic credential without echo", bool(errors), "PASS" if has_diagnostic(errors, "synthetic.txt: possible credential detected (value withheld)") and all(fake not in e for e in errors) else "FAIL", safe)
     unsupported = "SYNTHETIC_FIXTURE_" + "x" * 36
     errors = mutate(lambda root: replace(root, "synthetic.txt", unsupported))
-    add("T06", "approved compensating scanner", {"gate_rejected": bool(errors)}, "BLOCKED" if not errors else "PASS", errors)
+    add("T06", "approved compensating scanner", {"gate_rejected": bool(errors)}, "BLOCKED", errors)
     template = (ROOT / ".github/pull_request_template.md").read_text(encoding="utf-8")
     errors = gate.evidence_errors(template)
-    add("T07", "reject empty template", bool(errors), "PASS" if errors else "FAIL", errors)
+    add("T07", "reject empty template", bool(errors), "PASS" if all(
+        has_diagnostic(errors, "PR evidence: missing substantive " + field) for field in gate.FIELDS
+    ) else "FAIL", errors)
     fabricated = "\n".join("## " + field + "\n" + ("Verified complete" if field == "Status" else "Synthetic claim of completed verification") for field in gate.FIELDS)
     errors = gate.evidence_errors(fabricated)
     add("T08", "independent provenance beyond syntax", {"syntax_rejected": bool(errors)}, "BLOCKED", errors)
@@ -107,7 +114,7 @@ def run():
         (root / "synthetic.bin").write_bytes(b"\xff" + fake.encode())
         git(root, "add", "--force", "synthetic.bin")
     errors = mutate(binary)
-    add("T13", "scanner exclusions covered by compensating control", {"gate_rejected": bool(errors), "fixture": "non-UTF-8"}, "BLOCKED" if not errors else "PASS", errors)
+    add("T13", "scanner exclusions covered by compensating control", {"gate_rejected": bool(errors), "fixture": "non-UTF-8"}, "BLOCKED", errors)
     results.append({"id": "T14", "expected": "reject CI-only production claim",
                     "observed": "see evaluator regression; no independent production evaluation",
                     "outcome": "BLOCKED", "execution_class": "tooling_regression"})

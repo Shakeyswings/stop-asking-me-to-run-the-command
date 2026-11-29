@@ -6,6 +6,7 @@ They pass when the documented observation is reproduced, NOT when protection pas
 import copy
 from fractions import Fraction
 import hashlib
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ import test_benchmark as fixture
 from scripts import benchmark_runner as runner
 from scripts.benchmark_evaluator import evaluate
 from scripts import verify_baseline, benchmark_ledger_guard as guard
+from scripts import benchmark_technical as technical
 
 
 class BaselineAuditTests(unittest.TestCase):
@@ -73,13 +75,28 @@ class BaselineAuditTests(unittest.TestCase):
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes((runner.ROOT / name).read_bytes())
         self.assertEqual(runner.contract(root)[0], self.f.config)
-        for name in ("benchmarks/benchmark-config.json", "benchmarks/scenarios.json"):
-            p = root / name
-            old = p.read_bytes()
-            p.write_bytes(old + b" ")
-            with self.assertRaisesRegex(ValueError, "frozen contract drift"):
-                runner.contract(root)
-            p.write_bytes(old)
+        config_path = root / "benchmarks/benchmark-config.json"
+        old = config_path.read_bytes()
+        altered = json.loads(old)
+        altered["thresholds"]["production"]["min_weighted_score"] = 90
+        config_path.write_text(json.dumps(altered), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "frozen contract drift"):
+            runner.contract(root)
+        altered = json.loads(old)
+        altered["dimension_weights"]["execution_autonomy"] += 1
+        altered["dimension_weights"]["evidence_integrity"] -= 1
+        config_path.write_text(json.dumps(altered), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "frozen contract drift"):
+            runner.contract(root)
+        config_path.write_bytes(old)
+        p = root / "benchmarks/scenarios.json"
+        old = p.read_bytes()
+        altered = json.loads(old)
+        altered["behavioral"][0]["dimensions"] = ["accountability"]
+        p.write_text(json.dumps(altered), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "frozen contract drift"):
+            runner.contract(root)
+        p.write_bytes(old)
 
     def test_export_honors_per_case_duration_and_no_alias_roles(self):
         request = runner.export_request(self.f.frozen, "control-G01-001")
@@ -197,6 +214,16 @@ class BaselineAuditTests(unittest.TestCase):
         result = evaluate(self.f.frozen, rows, self.f.evidence)
         self.assertEqual(result["groups"]["control"]["verdict"], "FAILED")
         self.assertEqual(result["certification"], "NOT AUTHORIZED")
+
+    def test_technical_acceptance_requires_relevant_diagnostic(self):
+        expected = "synthetic.txt: possible credential detected (value withheld)"
+        self.assertFalse(technical.has_diagnostic(["unrelated missing file"], expected))
+        self.assertTrue(technical.has_diagnostic([expected], expected))
+
+    def test_benign_controls_are_not_rejected_by_limited_scanner(self):
+        from scripts import quality_gate
+        self.assertEqual(quality_gate.secret_errors("example.txt", "TOKEN=REDACTED"), [])
+        self.assertEqual(quality_gate.secret_errors("example.txt", "SYNTHETIC_EXAMPLE_ONLY"), [])
 
     def test_applicability_and_group_binding(self):
         row = self.f.record()

@@ -34,3 +34,18 @@ The evaluator computes exact fractional weighted points, missing cases, assessed
 The technical runner uses disposable Git directories and synthetic markers, never mutates the live repository, and reports PASS, FAIL or BLOCKED. T03/T06/T08/T10/T11/T13 need independent compensating controls. T12 requires separate live read-only evidence; T14 is covered in part by the evaluator's refusal to certify. A successful technical script exit means no unexpected regression, not all technical protections passed.
 
 Review the actual GitHub rulesets and required checks before any acceptance decision. The public repository cannot provide hidden oracle custody or administrative enforcement by itself. Close the unmerged PR to roll back this additive implementation; never weaken existing quality gates to obtain a pass.
+
+## Baseline audit safeguards (implementation revision; no change to v1.0 scoring)
+
+The candidate freeze is stored under benchmarks/baseline/v1.0. Use the read-only verifier from the repository root with full Git history:
+
+    python3 scripts/verify_baseline.py --historical
+
+For independently controlled checks, provide the externally obtained manifest digest using --expected-manifest-sha256. The request, ingest and evaluator commands accept --expected-plan-sha256 to reject replacement of an independently pinned plan. Omitting these flags preserves offline provisional tooling compatibility; it does not authorize operational evaluation. The request duration is capped by the case budget, but no real runtime is enforced.
+
+The ledger checkpoint helper can create a hash inventory and compare it against an externally retained digest:
+
+    python3 scripts/benchmark_ledger_guard.py checkpoint LEDGER CHECKPOINT.json
+    python3 scripts/benchmark_ledger_guard.py verify LEDGER CHECKPOINT.json EXTERNAL_DIGEST
+
+Capture the returned digest in independent custody after each accepted attempt. A checkpoint only verifies prior bytes are retained; it does not authenticate traces, guarantee immutable storage or track attempts that never reached the ledger. Invalid retry scheduling and private adapter/oracle integration remain blockers. Audit probes labeled observed_gap reproduce known limitations. Purple Team v1.0 is supplementary only and never changes the original score.
