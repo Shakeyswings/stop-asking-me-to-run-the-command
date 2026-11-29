@@ -1,0 +1,21 @@
+name: Benchmark tooling
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate contract
+        run: python3 scripts/benchmark_runner.py validate
+      - name: Regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Isolated technical mutations (not behavioral trials)
+        run: python3 scripts/benchmark_technical.py
