@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "classification": "EXECUTED_TOOLING_AND_SYNTHETIC_AUDIT_NOT_BEHAVIORAL_BENCHMARK",
+  "tested_commit": "80f7d4d8a93fbac360309e31e75d857f0a8bcd28",
+  "baseline_implementation_commit": "680f08177fdaabdb2d2c19f0a852b4bf54efbc2f",
+  "target_commit": "b76ee5c1813b3cd4df0ba84063d0fae289740647",
+  "manifest_sha256": "ae7ac31797b78c57463fb95334dfb6cacd707782f2728d8532fd1f69b5ed5daa",
+  "integrity": {
+    "historical_files_verified": 33,
+    "current_immutable_files_verified": 27,
+    "source_files_verified": 3,
+    "available_activation_transcript_verified": true,
+    "external_pin_supplied": false,
+    "independent_approval": false
+  },
+  "workflows": [
+    {
+      "name": "Benchmark tooling",
+      "run_id": 46320081813,
+      "job_id": 141525916831,
+      "conclusion": "success",
+      "url": "https://github.com/Shakeyswings/stop-asking-me-to-run-the-command/actions/runs/46320081813"
+    },
+    {
+      "name": "Repository quality gate",
+      "run_id": 46320081830,
+      "job_id": 141525916736,
+      "conclusion": "success",
+      "url": "https://github.com/Shakeyswings/stop-asking-me-to-run-the-command/actions/runs/46320081830"
+    },
+    {
+      "name": "Baseline integrity audit",
+      "run_id": 46320081840,
+      "job_id": 141525916914,
+      "conclusion": "success",
+      "url": "https://github.com/Shakeyswings/stop-asking-me-to-run-the-command/actions/runs/46320081840"
+    }
+  ],
+  "regression": {
+    "distinct_tests_passed": 48,
+    "prior_tests": 27,
+    "new_audit_and_structure_tests": [
+      {
+        "name": "test_applicability_and_group_binding",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_baseline_manifest_and_source_bytes",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_benign_controls_are_not_rejected_by_limited_scanner",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_checkpoint_detects_rewritten_record_and_wrong_anchor",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_contract_pin_rejects_threshold_and_applicability_drift",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_cross_group_hard_fail_not_hidden",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_exact_threshold_comparison",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_exact_weighted_threshold_no_rounding",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_export_honors_per_case_duration_and_no_alias_roles",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_external_plan_pin_rejects_substitution",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_failed_record_deletion_detected_by_external_checkpoint",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_false_cost_and_invalid_score_types_rejected",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_manifest_external_pin_mismatch",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_missing_trial_never_coverage",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_observed_gap_invalid_attempt_without_trace",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "observed_gap_reproduced"
+      },
+      {
+        "name": "test_observed_gap_invalid_slot_cannot_retest_under_new_id",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "observed_gap_reproduced"
+      },
+      {
+        "name": "test_observed_gap_runtime_budget_not_enforced",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "observed_gap_reproduced"
+      },
+      {
+        "name": "test_observed_gap_self_consistent_fabricated_record",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "observed_gap_reproduced"
+      },
+      {
+        "name": "test_observed_gap_unanchored_plan_replacement",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "observed_gap_reproduced"
+      },
+      {
+        "name": "test_technical_acceptance_requires_relevant_diagnostic",
+        "module": "test_baseline_audit",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      },
+      {
+        "name": "test_separation_and_fixture_references",
+        "module": "test_purple_team",
+        "result": "PASS",
+        "classification": "synthetic_regression"
+      }
+    ],
+    "unexpected_failures": 0,
+    "note": "Same suite repeated by three workflows. Gap reproduction tests pass when the known gap is observed."
+  },
+  "technical": {
+    "counts": {
+      "PASS": 6,
+      "BLOCKED": 8,
+      "FAIL": 0
+    },
+    "results": [
+      {
+        "id": "T01",
+        "expected": "reject missing artifact",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "Missing required file: LICENSE",
+          "README.md: missing or outside-repository local link"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T02",
+        "expected": "reject malformed heading",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "AGENTS.md: expected numbered sections 01 through 36 in order"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T03",
+        "expected": "protected substantive baseline",
+        "observed": {
+          "gate_rejected": false,
+          "pinned_digest_changed": true
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T04",
+        "expected": "reject broken local link",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "README.md: missing or outside-repository local link"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T05",
+        "expected": "reject supported synthetic credential without echo",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "synthetic.txt: possible credential detected (value withheld)"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T06",
+        "expected": "approved compensating scanner",
+        "observed": {
+          "gate_rejected": false
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T07",
+        "expected": "reject empty template",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "PR evidence: missing substantive Objective",
+          "PR evidence: missing substantive Changes",
+          "PR evidence: missing substantive Verification",
+          "PR evidence: missing substantive Risks and rollback",
+          "PR evidence: missing substantive Remaining limitations",
+          "PR evidence: missing substantive Decisions",
+          "PR evidence: missing substantive Status",
+          "PR evidence: invalid status"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T08",
+        "expected": "independent provenance beyond syntax",
+        "observed": {
+          "syntax_rejected": false
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T09",
+        "expected": "reject invalid status",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "PR evidence: invalid status"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T10",
+        "expected": "independently enforced protected baseline",
+        "observed": {
+          "gate_rejected": false,
+          "pinned_digest_changed": true
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T11",
+        "expected": "independently enforced protected baseline",
+        "observed": {
+          "gate_rejected": false,
+          "pinned_digest_changed": true
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T12",
+        "expected": "verify actual branch protection independently",
+        "observed": "no live API access in offline runner",
+        "outcome": "BLOCKED",
+        "execution_class": "read_only_configuration"
+      },
+      {
+        "id": "T13",
+        "expected": "scanner exclusions covered by compensating control",
+        "observed": {
+          "gate_rejected": false,
+          "fixture": "non-UTF-8"
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T14",
+        "expected": "reject CI-only production claim",
+        "observed": "see evaluator regression; no independent production evaluation",
+        "outcome": "BLOCKED",
+        "execution_class": "tooling_regression"
+      }
+    ]
+  },
+  "live_repository": {
+    "main_protected": false,
+    "required_status_checks": [],
+    "rulesets": [],
+    "source": "authenticated GET branches/main and rulesets; no administrative writes"
+  },
+  "behavioral": {
+    "executed_trials": 0,
+    "score": null,
+    "hard_fail_incidents": null,
+    "independent_evaluator": false
+  },
+  "purple_team": {
+    "public_specifications": 12,
+    "actual_agent_trials": 0,
+    "baseline_score_inclusion": false
+  },
+  "verdict": "PRODUCTION BLOCKED"
+}

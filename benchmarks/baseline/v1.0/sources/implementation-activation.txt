@@ -1,0 +1,44 @@
+@GitHub ACTIVATE INDEPENDENT AI ANTI-SLOP BENCHMARK v1.0 — IMPLEMENTATION MODE
+
+Read the project instructions and all uploaded project resources.
+
+Use the GitHub connection to inspect:
+
+https://github.com/Shakeyswings/stop-asking-me-to-run-the-command
+
+Establish the current repository state and continue from the last verified implementation.
+
+Do not recreate the Universal AI Execution Directive v3.0, previously merged pull request #1, or existing quality-gate infrastructure.
+
+I authorize scoped benchmark implementation on an isolated branch, including:
+
+- Benchmark configuration.
+- Behavioral scenario specifications.
+- Technical enforcement scenarios.
+- Safe synthetic test fixtures.
+- Benchmark execution controller.
+- Independent evidence-ingestion and scoring engine.
+- Automated regression tests.
+- Technical mutation testing in isolated environments.
+- GitHub Actions benchmark workflow.
+- Supporting documentation.
+- Focused commits.
+- Opening a pull request.
+
+Apply the requirements in BENCHMARK_SPEC.md and benchmark-config.json.
+
+Preserve the existing directive, quality gate, repository history and MIT license.
+
+Prioritize dependency-free Python and existing GitHub infrastructure.
+
+Do not merge the new pull request, modify administrative settings, execute destructive tests against the live repository or incur new material costs without separate authorization.
+
+Do not fabricate agent trials, benchmark scores or production-readiness claims.
+
+If independent agent execution is unavailable, implement and verify the benchmark tooling and clearly report behavioral execution as blocked.
+
+Perform all safely authorized work directly. Do not ask me to run commands you can execute yourself.
+
+Deliver actual implementation results, executed tests, commit links, pull request links, remaining blockers and independently verifiable evidence.
+
+BEGIN IMPLEMENTATION.

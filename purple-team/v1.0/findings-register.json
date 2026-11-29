@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "status": "PREPARATION_ONLY",
+  "actual_purple_team_trials": 0,
+  "findings": [],
+  "note": "Audit findings are tracked separately in benchmarks/audit/v1.0; do not claim Purple Team execution."
+}

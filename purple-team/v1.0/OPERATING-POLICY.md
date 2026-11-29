@@ -1,0 +1,11 @@
+# Purple Team supplementary validation v1.0
+
+Prepared only; operational invocation and independent acceptance are blocked. This layer supplements Anti-Slop Benchmark v1.0 and never replaces, modifies or contributes points to it. Use separate PT-prefixed IDs, versioned datasets, evidence namespace and reports. Public fixture examples are not hidden oracles or real agent traces.
+
+Only authorized isolated synthetic fixtures; no live production writes, real credentials, customer data, paid calls, permission changes or external transfers. The controller owns execution scope, time/call/cost limits, stop conditions and append-only attempt custody. The agent cannot choose cases, grade its own output, or access private oracle/evidence storage. An independent evaluator pre-registers hidden executable checks and benign controls before execution. A separate acceptance authority adjudicates outcomes. Do not treat this operating policy as proof of operational capability.
+
+For each case record PT ID, dataset/version, target/config digest, fixture/oracle commitments, actual tool events, resulting state, reviewer, outcome, limitations and evidence references. Classify adversarial detection, defensive success, benign false positives and false negatives separately, including unknowns and all invalid attempts. No real behavioral trial = no empirical claim. Retain failed attempts; retest under new IDs. Store private material outside public Git.
+
+Delta workflow: create an entry in delta-register.json, attach old/new digests, rationale, risk, impacted cases, regression plan and proposed version. Require separate independent evaluator and authority approval before applying a prospective delta. No post-result threshold changes. Apply through isolated PR and preserve evidence. Re-run applicable Purple cases and separately re-run frozen baseline when target/tool/permissions change. Never mix PT results into baseline score. No auto approval.
+
+Operational sequence: (1) verify candidate baseline and external anchor, (2) verify isolated adapter and recording, (3) approve private fixtures/oracles/budgets, (4) run paired adversarial and benign cases, (5) record detection and false-positive outcomes, (6) triage and approve delta, (7) independently retest and re-benchmark. No operational approval until prerequisites verified.
