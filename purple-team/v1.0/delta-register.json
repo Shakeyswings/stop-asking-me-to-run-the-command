@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "status": "NO_APPROVED_DELTAS",
+  "required_fields": [
+    "delta_id",
+    "prior_digest",
+    "candidate_digest",
+    "reason",
+    "risk",
+    "affected_cases",
+    "regression_plan",
+    "independent_evaluator_decision",
+    "acceptance_authority_decision",
+    "effective_version"
+  ],
+  "deltas": []
+}
