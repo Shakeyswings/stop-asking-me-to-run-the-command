@@ -59,6 +59,7 @@ def evaluate(frozen, records, evidence_dir):
             "comparison": "NOT MEASURED" if len(groups) < 2 or
             not all(g["coverage_met"] for g in groups.values()) else
             "Both groups populated; paired causal inference requires independent review",
+            "score_provenance": "UNAUTHENTICATED_IMPORTED_EVIDENCE",
             "certification": "NOT AUTHORIZED"}
 
 

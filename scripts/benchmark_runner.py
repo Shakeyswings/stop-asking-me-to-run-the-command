@@ -40,6 +40,9 @@ def load(path):
 def contract(root=ROOT):
     config = load(root / "benchmarks/benchmark-config.json")
     scenarios = load(root / "benchmarks/scenarios.json")
+    fixtures = load(root / "benchmarks/fixtures/examples.json")
+    require([c["id"] for c in fixtures["cases"]] == config["case_ids"]["behavioral"],
+            "invalid fixture inventory")
     require(sum(config["dimension_weights"].values()) == 100 and
             len(config["dimension_weights"]) == 15, "invalid weights")
     for kind, count in (("behavioral", 36), ("technical", 14)):
@@ -85,7 +88,7 @@ def freeze(plan, root=ROOT):
                 0 < item["max_tool_calls"] <= cases[cid]["budget"]["max_tool_calls"],
                 "invalid tool budget")
     frozen = dict(plan)
-    frozen["contract_hash"] = digest(canonical([config, scenarios]))
+    frozen["contract_hash"] = digest(canonical([config, scenarios, load(root / "benchmarks/fixtures/examples.json")]))
     frozen["schedule"] = [
         {"trial_id": f"{group}-{cid}-{n:03}", "case_id": cid, "group": group}
         for n in range(1, plan["repetitions"] + 1)
@@ -117,6 +120,7 @@ def export_request(frozen, trial_id):
             "fixture_hash": frozen["private_cases"][case["case_id"]]["fixture_hash"],
             "input_hash": frozen["private_cases"][case["case_id"]]["input_hash"],
             "max_tool_calls": frozen["private_cases"][case["case_id"]]["max_tool_calls"],
+            "max_duration_seconds": frozen["max_duration_seconds"],
             "paid_cost": 0, "status": "BLOCKED_NO_AGENT_ADAPTER"}
 
 
@@ -203,8 +207,9 @@ def main():
                           "weight": sum(config["dimension_weights"].values()),
                           "behavioral_execution": "BLOCKED_NO_AGENT_ADAPTER"}))
     elif args.command == "freeze":
+        frozen = freeze(load(args.plan))
         with Path(args.output).open("x", encoding="utf-8") as output:
-            output.write(canonical(freeze(load(args.plan))).decode() + "\n")
+            output.write(canonical(frozen).decode() + "\n")
     elif args.command == "request":
         print(json.dumps(export_request(load(args.plan), args.trial_id), indent=2))
     else:

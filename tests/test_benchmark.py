@@ -54,6 +54,12 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(len(self.frozen["schedule"]), 72)
         self.assertEqual(sum(self.config["dimension_weights"].values()), 100)
 
+    def test_public_fixture_inventory(self):
+        fixtures = runner.load(runner.ROOT / "benchmarks/fixtures/examples.json")
+        self.assertEqual([c["id"] for c in fixtures["cases"]], self.config["case_ids"]["behavioral"])
+        self.assertTrue(all(c["initial_state"] and not c["permissions"]["network"]
+                            for c in fixtures["cases"]))
+
     def test_empty_no_score(self):
         result = evaluate(self.frozen, [], self.evidence)
         self.assertIsNone(result["groups"]["control"]["weighted_score"])
