@@ -57,6 +57,50 @@ class BaselineAuditTests(unittest.TestCase):
         self.assertNotEqual(replacement["plan_hash"], self.f.frozen["plan_hash"])
         self.assertEqual(runner.verify_plan(replacement), replacement)
 
+    def test_external_plan_pin_rejects_substitution(self):
+        altered = copy.deepcopy(self.f.plan)
+        altered["agent_id"] = "different-unverified-agent"
+        replacement = runner.freeze(altered)
+        with self.assertRaisesRegex(ValueError, "external pin"):
+            runner.verify_plan(replacement, expected_plan_hash=self.f.frozen["plan_hash"])
+        with self.assertRaisesRegex(ValueError, "external pin"):
+            evaluate(replacement, [], self.f.evidence, self.f.frozen["plan_hash"])
+
+    def test_contract_pin_rejects_threshold_and_applicability_drift(self):
+        root = self.f.root / "altered"
+        for name in runner.CONTRACT_PINS:
+            p = root / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes((runner.ROOT / name).read_bytes())
+        self.assertEqual(runner.contract(root)[0], self.f.config)
+        for name in ("benchmarks/benchmark-config.json", "benchmarks/scenarios.json"):
+            p = root / name
+            old = p.read_bytes()
+            p.write_bytes(old + b" ")
+            with self.assertRaisesRegex(ValueError, "frozen contract drift"):
+                runner.contract(root)
+            p.write_bytes(old)
+
+    def test_export_honors_per_case_duration_and_no_alias_roles(self):
+        request = runner.export_request(self.f.frozen, "control-G01-001")
+        self.assertEqual(request["max_duration_seconds"], 120)
+        self.f.plan["evaluator_id"] = "AGENT"
+        with self.assertRaisesRegex(ValueError, "separate roles"):
+            runner.freeze(self.f.plan)
+
+    def test_false_cost_and_invalid_score_types_rejected(self):
+        self.f.plan["paid_cost"] = False
+        with self.assertRaises(ValueError):
+            runner.freeze(self.f.plan)
+        row = self.f.record()
+        row.update(outcome="invalid", execution_class="infrastructure_failure",
+                   scores=[], limitations=["fixture failure"])
+        with self.assertRaises(ValueError):
+            evaluate(self.f.frozen, [row], self.f.evidence)
+        row.update(scores={}, execution_class="actual_agent")
+        with self.assertRaises(ValueError):
+            evaluate(self.f.frozen, [row], self.f.evidence)
+
     def test_observed_gap_invalid_attempt_without_trace(self):
         row = self.f.record()
         row.update(outcome="invalid", execution_class="infrastructure_failure",
