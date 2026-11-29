@@ -13,6 +13,6 @@
 | Current protection read | Authenticated GitHub GET; main unprotected, no required checks or rulesets | https://api.github.com/repos/Shakeyswings/stop-asking-me-to-run-the-command/branches/main |
 | Independent reviewer | UNAVAILABLE | PR #2 has no recorded reviews |
 | Actual trial traces / private oracles / trusted recorder | UNAVAILABLE | No real agent adapter; no behavioral results |
-| New audit execution | Pending workflow read-back at this commit | Results recorded separately after execution |
+| New audit execution | GitHub Actions logs; synthetic audit and tooling only | 46320081813, 46320081830, 46320081840; execution-results.json and EXECUTED-RESULTS.md |
 
 An external reviewer must reproduce checksums and independently anchor the manifest, plan and attempt checkpoints. This register is not a signature; GitHub metadata and hash consistency do not authenticate claims within arbitrary imported trial records.

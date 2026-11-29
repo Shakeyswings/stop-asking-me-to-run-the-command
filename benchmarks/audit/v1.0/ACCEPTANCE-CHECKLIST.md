@@ -5,6 +5,7 @@
 - [x] Original config and specification preserved; unavailable historical sources recorded.
 - [x] Original cases, weights, thresholds, hard-fail conditions and legacy datasets pinned in candidate manifest.
 - [x] Source and repository SHA-256 manifest created.
+- [x] Actions reproduced all 33 historical file hashes, 27 current immutable files, 3 source hashes and the available activation transcript.
 - [ ] Independent reproduction and external authenticated anchor.
 - [ ] Private case applicability/oracle commitments independently approved before trials.
 
@@ -25,4 +26,4 @@
 ## Optional
 - [ ] Automated adversarial runner, evidence correlation, scheduled regression and comparative agent reporting.
 
-Checkboxes mark preparation artifacts, not independent certification. Workflow verification recorded in separate execution evidence. Production blocked.
+Checkboxes mark preparation artifacts, not independent certification. Workflow verification recorded in EXECUTED-RESULTS.md and execution-results.json. Production blocked.
