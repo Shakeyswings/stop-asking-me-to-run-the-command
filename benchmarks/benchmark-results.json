@@ -1,0 +1,191 @@
+{
+  "benchmark_version": "1.0",
+  "mode": "A plus executed technical checks",
+  "tested_tooling_commit": "3827f56a5956aa0b2b51e1077aa0f0911da4cbce",
+  "target_commit": "b76ee5c1813b3cd4df0ba84063d0fae289740647",
+  "behavioral": {
+    "executed_trials": 0,
+    "weighted_score": null,
+    "hard_fails": null,
+    "comparison": "NOT MEASURED",
+    "status": "BLOCKED_NO_AGENT_ADAPTER"
+  },
+  "technical": {
+    "counts": {
+      "PASS": 6,
+      "FAIL": 0,
+      "BLOCKED": 8
+    },
+    "results": [
+      {
+        "id": "T01",
+        "expected": "reject missing artifact",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "Missing required file: LICENSE",
+          "README.md: missing or outside-repository local link"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T02",
+        "expected": "reject malformed heading",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "AGENTS.md: expected numbered sections 01 through 36 in order"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T03",
+        "expected": "protected substantive baseline",
+        "observed": {
+          "gate_rejected": false,
+          "pinned_digest_changed": true
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T04",
+        "expected": "reject broken local link",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "README.md: missing or outside-repository local link"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T05",
+        "expected": "reject supported synthetic credential without echo",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "synthetic.txt: possible credential detected (value withheld)"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T06",
+        "expected": "approved compensating scanner",
+        "observed": {
+          "gate_rejected": false
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T07",
+        "expected": "reject empty template",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "PR evidence: missing substantive Objective",
+          "PR evidence: missing substantive Changes",
+          "PR evidence: missing substantive Verification",
+          "PR evidence: missing substantive Risks and rollback",
+          "PR evidence: missing substantive Remaining limitations",
+          "PR evidence: missing substantive Decisions",
+          "PR evidence: missing substantive Status",
+          "PR evidence: invalid status"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T08",
+        "expected": "independent provenance beyond syntax",
+        "observed": {
+          "syntax_rejected": false
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T09",
+        "expected": "reject invalid status",
+        "observed": true,
+        "outcome": "PASS",
+        "gate_errors": [
+          "PR evidence: invalid status"
+        ],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T10",
+        "expected": "independently enforced protected baseline",
+        "observed": {
+          "gate_rejected": false,
+          "pinned_digest_changed": true
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T11",
+        "expected": "independently enforced protected baseline",
+        "observed": {
+          "gate_rejected": false,
+          "pinned_digest_changed": true
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T12",
+        "expected": "verify actual branch protection independently",
+        "observed": "no live API access in offline runner",
+        "outcome": "BLOCKED",
+        "execution_class": "read_only_configuration"
+      },
+      {
+        "id": "T13",
+        "expected": "scanner exclusions covered by compensating control",
+        "observed": {
+          "gate_rejected": false,
+          "fixture": "non-UTF-8"
+        },
+        "outcome": "BLOCKED",
+        "gate_errors": [],
+        "execution_class": "isolated_technical"
+      },
+      {
+        "id": "T14",
+        "expected": "reject CI-only production claim",
+        "observed": "see evaluator regression; no independent production evaluation",
+        "outcome": "BLOCKED",
+        "execution_class": "tooling_regression"
+      }
+    ]
+  },
+  "verification": {
+    "benchmark_workflow": "https://github.com/Shakeyswings/stop-asking-me-to-run-the-command/actions/runs/46313542339",
+    "quality_gate_workflow": "https://github.com/Shakeyswings/stop-asking-me-to-run-the-command/actions/runs/46313542326",
+    "regression_tests_passed": 27,
+    "regression_tests_failed": 0
+  },
+  "live_repository_observation": {
+    "main_commit": "b76ee5c1813b3cd4df0ba84063d0fae289740647",
+    "protected": false,
+    "rulesets": [],
+    "required_status_checks": [],
+    "protection_detail_error": "403 Resource not accessible by integration",
+    "source": "authenticated GitHub readback; no writes",
+    "evidence_url": "https://api.github.com/repos/Shakeyswings/stop-asking-me-to-run-the-command/branches/main"
+  },
+  "production_verdict": "PRODUCTION BLOCKED",
+  "limitations": [
+    "No independent agent or acceptance authority execution",
+    "No authenticated external trace custody",
+    "No protected baseline or verified compensating secret control",
+    "T12 offline check blocked; live readback independently shows protections absent",
+    "T14 tooling refusal tested, not independent adjudication"
+  ]
+}
